@@ -37,7 +37,7 @@
         >
           <span>{t.updates.region}</span>
           <span>{t.updates.state}</span>
-          <span class="text-right">{t.updates.action}</span>
+          <span class="text-end">{t.updates.action}</span>
         </div>
 
         <div class="divide-y divide-border">

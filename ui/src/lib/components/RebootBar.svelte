@@ -22,7 +22,7 @@
         </div>
       </div>
       <Button
-        class="sm:ml-auto"
+        class="sm:ms-auto"
         size="sm"
         variant="outline"
         loading={installer.busy === 'reboot'}

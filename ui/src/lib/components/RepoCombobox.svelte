@@ -69,7 +69,7 @@
     <Combobox.Input
       {id}
       class={cn(
-        'border-input dark:bg-input/30 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive h-8 w-full min-w-0 rounded-lg border bg-transparent py-2 pr-8 pl-2.5 font-mono text-xs transition-colors outline-none placeholder:font-sans placeholder:text-muted-foreground focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50',
+        'border-input dark:bg-input/30 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive h-8 w-full min-w-0 rounded-lg border bg-transparent py-2 pe-8 ps-2.5 font-mono text-xs transition-colors outline-none placeholder:font-sans placeholder:text-muted-foreground focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50',
         className,
       )}
       placeholder={t.y2jb.repoPlaceholder}
@@ -80,7 +80,7 @@
       }}
     />
     <Combobox.Trigger
-      class="absolute top-1/2 right-2 -translate-y-1/2 touch-none"
+      class="absolute top-1/2 end-2 -translate-y-1/2 touch-none"
       tabindex={-1}
     >
       <ChevronDownIcon class="text-muted-foreground size-4" />
@@ -96,7 +96,7 @@
           <Combobox.Item
             value={item.value}
             label={item.label}
-            class="data-highlighted:bg-accent data-highlighted:text-accent-foreground relative flex w-full cursor-default items-center rounded-md py-1 pr-2 pl-2 text-xs outline-hidden select-none"
+            class="data-highlighted:bg-accent data-highlighted:text-accent-foreground relative flex w-full cursor-default items-center rounded-md py-1 pe-2 ps-2 text-xs outline-hidden select-none"
           >
             <span class="truncate font-mono">{item.label}</span>
           </Combobox.Item>

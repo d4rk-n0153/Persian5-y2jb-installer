@@ -110,6 +110,20 @@ Download the APK and open it on the device, allowing installation from unknown s
 
 The payload does not survive a reboot. To perform another action after restarting, start the exploit and the ELF loader again and resend the payload from the application.
 
+## Language
+
+The interface is available in Persian (فارسی) and English. Persian is the
+default; the language switcher in the header changes it, and the choice is
+remembered. Persian renders right-to-left in the Vazirmatn font (bundled in
+`ui/src/assets/Vazirmatn.ttf`); technical terms such as `Y2JB`, `elfldr`,
+`download0.dat`, IPs, ports, and firmware versions stay Latin.
+
+To add a locale, copy `ui/src/lib/locales/en.js` to
+`ui/src/lib/locales/<lang>.js`, translate every string (keeping the same keys
+and function signatures), register it in `ui/src/lib/strings.js`, and add it
+to `LANGUAGES`. `ui/tests/locales.test.js` fails if any locale is missing a
+key or a function arity differs.
+
 ## Data and Persistence
 
 ### Application

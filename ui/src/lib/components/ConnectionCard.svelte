@@ -156,7 +156,7 @@
             {installer.status.kernel_rw ? t.connection.kernelOk : t.connection.kernelMissing}
           </span>
         </span>
-        <div class="ml-auto flex gap-2">
+        <div class="ms-auto flex gap-2">
           <Button variant="ghost" size="xs" disabled={installer.busy !== '' || installer.jobRunning} onclick={installer.stopPayload}>
             {t.connection.stopPayload}
           </Button>

@@ -1,169 +1,43 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// All user-visible text, grouped by the component that owns it. Strings shared by
-// several components live in common so no component imports another component's section.
-const localDevice =
-  typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent) ? 'device' : 'PC';
+// Language selector. All user-visible text lives in ui/src/lib/locales/<lang>.js;
+// this module only picks which locale the app renders. The choice is stored in
+// localStorage and read again in main.js (before mounting) so the document
+// direction (rtl for fa) is set before the first paint. Switching language
+// reloads the page: every component imports `strings` once at module load.
+// Relative imports (not the $lib alias) so the Node test harness can load
+// this module without Vite's alias resolution.
+import { en } from './locales/en.js';
+import { fa } from './locales/fa.js';
 
-export const strings = {
-  common: {
-    cancel: 'Cancel',
-    stop: 'Stop',
-    computing: 'Computing…',
-    notInstalled: 'Not installed',
-    notCached: 'Files are not fetched yet.',
-    errorStatus: (status) => `Error ${status}`,
-    noConsoleSelected: 'No console selected.',
-    needsDesktopApp: 'This action needs the desktop app.',
-  },
+export const LANGUAGES = [
+  { value: 'fa', label: 'فارسی' },
+  { value: 'en', label: 'English' },
+];
 
-  app: {
-    title: 'Y2JB Installer',
-    subtitle: 'Console setup',
-    setupComplete: 'Setup complete',
-    setupCompleteHint: 'Open YouTube on the console to start Y2JB.',
-    rebootRequired: 'A reboot is required',
-    rebootRequiredHint: 'Account activation and sign-in take effect after restarting. You can finish the remaining steps first.',
-    rebootNow: 'Reboot now',
-    toggleTheme: 'Toggle theme',
-  },
+export const LANGUAGE_STORAGE_KEY = 'y2jb-language';
 
-  connection: {
-    console: 'Console',
-    connected: 'Connected',
-    notConnected: 'Not connected',
-    firmware: 'Firmware',
-    kernelRw: 'Kernel R&W',
-    kernelOk: 'Available',
-    kernelMissing: 'Unavailable',
-    kernelMissingHint: 'Kernel R&W is not available. Actions are disabled.',
-    payload: 'Payload',
-    disconnect: 'Disconnect',
-    stopPayload: 'Turn off payload',
-    payloadStopped: 'Payload stopped.',
+export function detectLanguage() {
+  try {
+    const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    if (stored === 'fa' || stored === 'en') return stored;
+    if (typeof navigator !== 'undefined' && /^fa\b/i.test(navigator.language ?? '')) return 'fa';
+  } catch {
+    // Storage or navigator unavailable (tests, SSR): fall through.
+  }
+  return 'fa';
+}
 
-    consoleIpPlaceholder: 'Console IP',
-    address: 'Address',
-    connect: 'Connect',
-    connecting: 'Connecting…',
-    scan: 'Scan',
-    scanning: 'Scanning…',
-    scanNothingFound:
-      'No console was found. A scan only detects elfldr on TCP port 9021 or a running installer payload on port 47291. Start elfldr on the PS5, then scan again.',
-    found: 'Found on your network',
-    loaderFound: 'elfldr found, payload not loaded',
-    payloadLoaded: 'Payload loaded',
-    nothingAnswered: 'Nothing answered on',
-    consoleUpNoLoader: (ip) => `Console ${ip} is up, but elfldr is not running`,
-    loaderMissingHint:
-      'Start elfldr on the PS5 and make sure it listens on TCP port 9021, then connect again.',
-    consoleDownHint:
-      'Check that the console is on and on the same network, then start the exploit and elfldr on TCP port 9021.',
-    consoleUnreachable: 'The console did not answer.',
-    sendPayload: 'Send payload',
-    sending: 'Sending…',
-    waiting: 'Waiting for the console…',
-    payloadMismatch: (running, expected) =>
-      `Payload ${running} is running. This app expects ${expected}.`,
-  },
+export const language = detectLanguage();
 
-  setup: {
-    title: 'Setup',
-    done: 'Done',
-    todo: 'Pending',
-    clearCache: 'Clear All Cache',
-  },
+export const strings = language === 'en' ? en : fa;
 
-  accounts: {
-    title: 'Accounts',
-    account: 'Account',
-    noAccounts: 'No accounts on this console.',
-    loggedIn: 'Logged in',
-    loggedOut: 'Logged out',
-    activated: 'Activated',
-    notActivated: 'Not activated',
-    signedIn: 'Signed in',
-    notSignedIn: 'Not signed in',
-    activate: 'Activate',
-    fakeSignin: 'Fake sign-in',
-    logInFirst: 'Log in as this user on the console first.',
-  },
-
-  youtube: {
-    title: 'YouTube',
-    installed: 'Installed',
-    region: 'Region',
-    regions: { usa: 'USA', europe: 'Europe', japan: 'Japan' },
-    regionHint:
-      'Only one region is needed. Installing all three is optional redundancy in case one setup is broken.',
-    state: 'State',
-    download: 'Download',
-    action: 'Action',
-    downloaded: 'Downloaded',
-    partial: 'Partial',
-    downloadFirst: 'Download first',
-    cachedPath: 'Files are cached at the following path:',
-    deleteCache: 'Delete cache',
-    cacheDeleted: 'The cached YouTube files were deleted.',
-    install: 'Install',
-    reinstall: 'Reinstall',
-    installing: 'Installing…',
-    installTransferring: 'Downloading to the console',
-    installPromoting: 'Installing and verifying',
-    installFinishing: 'Finishing installation',
-    installFailed: 'Installation failed',
-    unsupportedFirmware: 'This firmware is not supported.',
-  },
-
-  y2jb: {
-    title: 'Y2JB',
-    onPc: `Cached on this ${localDevice}`,
-    region: 'Region',
-    state: 'State',
-    download: 'Download',
-    action: 'Action',
-    downloaded: 'Downloaded',
-    fetchFirst: 'Fetch first',
-    wrongRelease: 'Wrong release',
-    unknownVersion: 'Version unknown',
-    notY2jb: 'Not Y2JB',
-    none: 'None',
-    repository: 'Repository',
-    defaultRepo: 'Official (itsPLK)',
-    repoPlaceholder: 'owner/repo',
-    repoNoMatch: 'No matching repository',
-    release: 'Release',
-    releaseTagLatest: 'latest',
-    releaseTagPrerelease: 'pre-release',
-    regionMissingYouTube: 'Install this region in the YouTube step first.',
-    refresh: 'Refresh',
-    updateAvailable: 'Update available',
-    update: 'Update',
-    fetch: 'Fetch',
-    upload: 'Upload',
-    uninstall: 'Uninstall',
-    deleteCache: 'Delete cache',
-    cacheDeleted: 'The cached download0.dat was deleted.',
-    releaseReady: (label) => `${label} is ready.`,
-    releaseListUnavailable: 'Could not read the release list from GitHub.',
-    releaseListEmpty: 'No download0.dat releases found in this repository.',
-    internetDetected:
-      'Internet access detected on the console. Disconnect it before opening YouTube; an online launch can overwrite download0.dat and require reinstalling it.',
-  },
-
-  updates: {
-    title: 'Block updates',
-    hint: 'Stops YouTube from updating itself. This is the final step and restarts the console.',
-    region: 'Region',
-    state: 'State',
-    action: 'Action',
-    blocked: 'Blocked',
-    notBlocked: 'Not blocked',
-    block: 'Block selected updates',
-    selectRegion: (region) => `Block updates for ${region}`,
-    selectedCount: (selected, total) => `${selected} of ${total} selected`,
-    confirmTitle: 'Block YouTube updates?',
-    confirmBody: 'The console will restart afterwards. Only checked regions are changed.',
-    confirmProceed: 'Block and restart',
-  },
-};
+export function setLanguage(next) {
+  const value = next === 'en' ? 'en' : 'fa';
+  try {
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, value);
+  } catch {
+    // Ignore storage failures; the reload still applies the default.
+  }
+  window.location.reload();
+}

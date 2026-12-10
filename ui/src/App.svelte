@@ -16,6 +16,7 @@
   import UpdatesStep from '$lib/components/UpdatesStep.svelte';
   import RebootBar from '$lib/components/RebootBar.svelte';
   import ThemeToggle from '$lib/components/ThemeToggle.svelte';
+  import LanguageSwitcher from '$lib/components/LanguageSwitcher.svelte';
 
   const installer = new Installer();
 
@@ -37,6 +38,7 @@
       <p class="text-xs text-muted-foreground">{t.app.subtitle} · v{installer.appVersion}</p>
     </div>
     <ThemeToggle />
+    <LanguageSwitcher />
   </header>
 
   <ConnectionCard {installer} />

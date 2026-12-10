@@ -23,6 +23,9 @@ const hooks = registerHooks({
   },
 });
 globalThis.window = {};
+// The app defaults to Persian; pin this harness to English so the existing
+// assertions on English UI labels keep reading the en locale.
+globalThis.localStorage = { getItem: () => 'en', setItem: () => {} };
 mockIPC(() => {});
 const { Installer, OFFICIAL_DOWNLOAD0_REPO } = await import(installerUrl.href);
 afterEach(clearMocks);
