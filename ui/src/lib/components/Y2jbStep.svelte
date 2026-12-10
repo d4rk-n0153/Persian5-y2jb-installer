@@ -127,7 +127,7 @@
           <span>{t.y2jb.region}</span>
           <span>{t.y2jb.state}</span>
           <span>{t.y2jb.download}</span>
-          <span class="text-right">{t.y2jb.action}</span>
+          <span class="text-end">{t.y2jb.action}</span>
         </div>
 
         <div class="divide-y divide-border">

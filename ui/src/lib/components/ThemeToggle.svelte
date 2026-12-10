@@ -10,7 +10,7 @@
 <Button
   variant="ghost"
   size="icon"
-  class="ml-auto"
+  class="ms-auto"
   onclick={toggleMode}
   aria-label={t.app.toggleTheme}
   title={t.app.toggleTheme}

@@ -48,7 +48,7 @@
       disabled={locked}
       onclick={onOpen}
       class={cn(
-        'flex min-w-0 items-center gap-3 text-left disabled:cursor-not-allowed',
+        'flex min-w-0 items-center gap-3 text-start disabled:cursor-not-allowed',
         transfer || phase ? 'max-w-56 shrink-0' : 'flex-1',
       )}
     >

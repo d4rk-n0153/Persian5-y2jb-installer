@@ -11,4 +11,16 @@ const dark =
   (storedMode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
 document.documentElement.classList.toggle('dark', dark);
 
+// Set the document language and direction before mounting, so the first paint
+// is already RTL when Persian is active. Same storage key as strings.js.
+const storedLanguage = localStorage.getItem('y2jb-language');
+const language =
+  storedLanguage === 'en' || storedLanguage === 'fa'
+    ? storedLanguage
+    : /^fa\b/i.test(navigator.language ?? '')
+      ? 'fa'
+      : 'fa';
+document.documentElement.lang = language;
+document.documentElement.dir = language === 'fa' ? 'rtl' : 'ltr';
+
 mount(App, { target: document.getElementById('app') });

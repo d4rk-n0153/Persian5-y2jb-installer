@@ -56,7 +56,7 @@
           <span>{t.youtube.region}</span>
           <span>{t.youtube.state}</span>
           <span>{t.youtube.download}</span>
-          <span class="text-right">{t.youtube.action}</span>
+          <span class="text-end">{t.youtube.action}</span>
         </div>
 
         <div class="divide-y divide-border">

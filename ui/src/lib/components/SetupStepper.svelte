@@ -72,7 +72,7 @@
             <span
               aria-hidden="true"
               class={cn(
-                'absolute left-[calc(50%+1rem)] top-3.5 h-px w-[calc(100%-2rem)]',
+                'absolute start-[calc(50%+1rem)] top-3.5 h-px w-[calc(100%-2rem)]',
                 step.state === 'done' ? 'bg-success/40' : 'bg-border',
               )}
             ></span>
